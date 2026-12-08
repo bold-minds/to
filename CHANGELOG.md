@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-12-08
+
+No API or behaviour changes.
+
+### Fixed
+- README: the Quick start no longer prints an empty host and shows its
+  real output; `PtrOr` is documented (14 functions, not 13); every
+  code block compiles on its own; the string forms `Int`, `F64` and
+  `Bool` accept are stated correctly.
+- README: re-measured the benchmarks and corrected the speed claim;
+  removed the hard-coded coverage figure and the broken
+  `PRINCIPLES.md` link.
+- Package doc lists `PtrOr`.
+
+### Changed
+- CI: the shared bold-minds workflow (lint, tests on Linux, macOS and
+  Windows at the `go.mod` version and latest stable, race detector,
+  benchmark smoke run, coverage floor, coverage badge, govulncheck) and
+  CodeQL, with every action pinned to a commit SHA. Shared
+  `.golangci.yml` (adds errorlint and unconvert) and Dependabot config.
+- Tests: removed two redundant conversions and documented the one
+  intentional identity comparison of errors.
+- `scripts/validate.sh`, `CONTRIBUTING.md` and `SECURITY.md` synced
+  with the template.
+
+### Removed
+- Editor and template leftovers (`.windsurf/`, `.vscode/`) and the
+  admin-only repository setup script and checklist.
+
 ## [0.2.0] — 2026-04-05
 
 ### Added
@@ -54,4 +83,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Requires
 - Go 1.21 or later
 
-*(Note: the `Ptr(v)` function was added in the Unreleased section after the initial 0.1.0 draft, when the family's minimum Go version was lowered from 1.26 to 1.21. On Go 1.26+, the `new(v)` builtin is equivalent.)*
+*(Note: the `Ptr(v)` function was added in 0.2.0, when the family's minimum Go version was lowered from 1.26 to 1.21. On Go 1.26+, the `new(v)` builtin is equivalent.)*
