@@ -331,8 +331,8 @@ func TestPtr_Structs(t *testing.T) {
 }
 
 func TestPtr_ZeroValues(t *testing.T) {
-	// Ptr of zero values still returns a valid pointer (unlike the
-	// "nil for empty values" footgun from an earlier goby version).
+	// Ptr of a zero value still returns a valid, non-nil pointer. Only
+	// PtrOr maps zero values to its fallback.
 	if p := to.Ptr(""); p == nil || *p != "" {
 		t.Errorf("Ptr(\"\") should return a non-nil pointer to empty string")
 	}
@@ -1248,7 +1248,7 @@ func TestType_Bool_UnsupportedSource(t *testing.T) {
 
 func TestType_Int_UintOverflow(t *testing.T) {
 	// uint values exceeding math.MaxInt cannot fit in int safely
-	huge := uint(^uint(0)) // max uint
+	huge := ^uint(0) // max uint
 	_, err := to.Type[int](huge)
 	if err == nil {
 		t.Fatal("expected overflow error for max uint")
@@ -1263,7 +1263,7 @@ func TestType_Int_UintOverflow(t *testing.T) {
 }
 
 func TestType_Int_Uint64Overflow(t *testing.T) {
-	huge := uint64(^uint64(0)) // max uint64
+	huge := ^uint64(0) // max uint64
 	_, err := to.Type[int](huge)
 	if err == nil {
 		t.Fatal("expected overflow error for max uint64")
@@ -1405,7 +1405,9 @@ func TestConversionError_UnwrapDirect(t *testing.T) {
 	err := &to.ConversionError{
 		From: "string", To: "int", Value: "abc", Reason: "bad", Cause: cause,
 	}
-	if got := errors.Unwrap(err); got != cause {
+	// Identity, not errors.Is: Unwrap must return the cause itself, and
+	// errors.Is would also accept an error that merely wraps it.
+	if got := errors.Unwrap(err); got != cause { //nolint:errorlint // identity check is the point of this test
 		t.Errorf("errors.Unwrap = %v, want %v", got, cause)
 	}
 
