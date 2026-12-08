@@ -1,9 +1,10 @@
-// Package to provides safe Go value conversion with ergonomic fallbacks.
+// Package to provides safe Go value conversion with fallbacks: any value
+// to the type you need, in one call.
 //
 // It offers outcome-named shortcuts for common target types (Str, Int, Bool,
 // F64) along with matching fallback variants (StrOr, IntOr, etc.), a generic
 // escape hatch (Type[T], TypeOr[T]) with typed error context, and safe
-// pointer creation and dereferencing (Ptr, Val, ValOr).
+// pointer creation and dereferencing (Ptr, PtrOr, Val, ValOr).
 //
 // Every function is nil-safe and never panics. Float-to-integer conversions
 // reject NaN, ±Inf, and out-of-range values rather than producing trap
